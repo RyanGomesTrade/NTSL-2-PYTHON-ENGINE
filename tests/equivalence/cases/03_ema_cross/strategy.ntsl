@@ -1,0 +1,26 @@
+{ Caso 3: Cruzamento de EMA 9x21 - inverte a posicao (compra/vende a
+  descoberto) sempre que a EMA rapida cruza a EMA lenta. Objetivo:
+  validar o indicador MediaExp (EMA) e a geracao de sinais a partir de um
+  cruzamento (comparando o valor desta barra com o da barra anterior via
+  Variavel[1], ja que CrossOver()/CrossUnder() ainda nao estao
+  implementados no runtime). Warmup de 25 barras evita sinais espurios
+  enquanto as EMAs ainda nao tem historico suficiente. }
+var
+    emaRapida, emaLenta : Float;
+begin
+    emaRapida := MediaExp(9, Close);
+    emaLenta := MediaExp(21, Close);
+
+    if CurrentBar > 25 then begin
+        if (emaRapida > emaLenta) and (emaRapida[1] <= emaLenta[1]) then begin
+            if HasPosition and IsSold then
+                BuyToCoverAtMarket(1);
+            BuyAtMarket(1);
+        end
+        else if (emaRapida < emaLenta) and (emaRapida[1] >= emaLenta[1]) then begin
+            if HasPosition and IsBought then
+                SellAtMarket(1);
+            SellShortAtMarket(1);
+        end;
+    end;
+end.

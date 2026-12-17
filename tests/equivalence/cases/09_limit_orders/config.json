@@ -1,0 +1,8 @@
+{
+    "description": "BuyLimit 200 pontos abaixo do Close inicial, fecha a mercado assim que executada. Valida execucao real de ordens Limit (so preenche quando o preco e alcancado).",
+    "symbol": "WINFUT",
+    "timeframe": "M1",
+    "candles_file": "../../data/sintetico_1min.csv",
+    "initial_capital": 100000,
+    "default_quantity": 1
+}

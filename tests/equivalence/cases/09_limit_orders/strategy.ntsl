@@ -1,0 +1,21 @@
+{ Caso 9: Ordens Limitadas - coloca (uma unica vez) uma ordem de compra
+  limitada 200 pontos abaixo do Close da primeira barra, e a mantem
+  pendente ate o mercado realmente tocar esse preco (nao antes). Assim
+  que a ordem e executada, fecha a posicao a mercado na barra seguinte.
+  Objetivo: validar a execucao real de ordens Limit - preenchimento
+  apenas quando o preco e efetivamente alcancado, nao no instante em que
+  a ordem e colocada. }
+var
+    limitePreco : Float;
+    ordemColocada, saiu : Boolean;
+begin
+    if (not ordemColocada) then begin
+        limitePreco := Close - 200;
+        BuyLimit(limitePreco, 1);
+        ordemColocada := True;
+    end
+    else if HasPosition and (not saiu) then begin
+        SellAtMarket(1);
+        saiu := True;
+    end;
+end.

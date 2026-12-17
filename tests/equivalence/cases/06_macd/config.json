@@ -1,0 +1,9 @@
+{
+    "description": "MACD(26,12,9) - compra no cruzamento da linha acima do sinal, vende a descoberto no cruzamento abaixo. Valida indicador composto.",
+    "note_dataset_reduzido": "Diferente dos outros casos (20 pregoes completos), este usa so as primeiras 200 barras do mesmo periodo. Achado de performance: MACD()/_macd_lines() reconstroi sua propria serie historica a cada chamada (um loop O(n) que chama a EMA O(n) dele mesmo duas vezes por iteracao), entao UMA chamada custa O(n^2) e, sendo chamada a cada barra, o backtest inteiro custa O(n^3) - 400 barras ja levou 88s, 2000 barras nao terminou em 180s. Nao foi corrigido nesta rodada (exigiria um cache/estado incremental de EMA entre barras, mudanca arquitetural maior); reportado como achado prioritario para rodada futura.",
+    "symbol": "WINFUT",
+    "timeframe": "M1",
+    "candles_file": "../../data/sintetico_200.csv",
+    "initial_capital": 100000,
+    "default_quantity": 1
+}

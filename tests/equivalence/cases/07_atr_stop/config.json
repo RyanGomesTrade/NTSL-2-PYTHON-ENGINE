@@ -1,0 +1,8 @@
+{
+    "description": "Compra a mercado, fecha quando o Close rompe o nivel dinamico de StopATR(2,14,0). Valida stops dinamicos.",
+    "symbol": "WINFUT",
+    "timeframe": "M1",
+    "candles_file": "../../data/sintetico_1min.csv",
+    "initial_capital": 100000,
+    "default_quantity": 1
+}

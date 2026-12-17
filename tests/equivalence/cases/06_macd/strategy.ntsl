@@ -1,0 +1,26 @@
+{ Caso 6: MACD(26,12,9) - compra (ou inverte) quando a linha MACD cruza
+  acima da linha de sinal; vende a descoberto (ou inverte) quando cruza
+  abaixo. Objetivo: validar um indicador composto (EMA da diferenca de
+  duas EMAs, mais uma terceira EMA como linha de sinal). }
+var
+    macdLinha, macdHisto, macdSinal : Float;
+begin
+    macdLinha := MACD(26, 12, 9);
+    macdHisto := MACD(26, 12, 9)|1|;
+    macdSinal := macdLinha - macdHisto;
+
+    if CurrentBar > 40 then begin
+        if (macdLinha > macdSinal) and (macdLinha[1] <= macdSinal[1]) then begin
+            if HasPosition and IsSold then
+                BuyToCoverAtMarket(1);
+            if not HasPosition then
+                BuyAtMarket(1);
+        end
+        else if (macdLinha < macdSinal) and (macdLinha[1] >= macdSinal[1]) then begin
+            if HasPosition and IsBought then
+                SellAtMarket(1);
+            if not HasPosition then
+                SellShortAtMarket(1);
+        end;
+    end;
+end.

@@ -1,0 +1,26 @@
+{ Caso 8: Rompimento de Donchian - compra (ou inverte) quando o Close
+  fecha acima da Maxima das ultimas 20 barras ANTERIORES (canal[1], nao
+  incluindo a barra atual); vende a descoberto (ou inverte) quando fecha
+  abaixo da Minima das ultimas 20 barras anteriores. Objetivo: validar
+  Highest/Lowest como sinal de rompimento. }
+var
+    maximaCanal, minimaCanal : Float;
+begin
+    maximaCanal := Highest(High, 20);
+    minimaCanal := Lowest(Low, 20);
+
+    if CurrentBar > 25 then begin
+        if Close > maximaCanal[1] then begin
+            if HasPosition and IsSold then
+                BuyToCoverAtMarket(1);
+            if not HasPosition then
+                BuyAtMarket(1);
+        end
+        else if Close < minimaCanal[1] then begin
+            if HasPosition and IsBought then
+                SellAtMarket(1);
+            if not HasPosition then
+                SellShortAtMarket(1);
+        end;
+    end;
+end.

@@ -1,0 +1,8 @@
+{
+    "description": "Sell & Hold - venda a descoberto seguida de recompra numa barra fixa. Valida SellShortAtMarket e BuyToCoverAtMarket (P&L realizado).",
+    "symbol": "WINFUT",
+    "timeframe": "M1",
+    "candles_file": "../../data/sintetico_1min.csv",
+    "initial_capital": 100000,
+    "default_quantity": 1
+}

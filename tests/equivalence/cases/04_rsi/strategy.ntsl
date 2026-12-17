@@ -1,0 +1,24 @@
+{ Caso 4: IFR (RSI) - compra (ou inverte para comprado) quando o IFR(14)
+  fica sobrevendido (<30); vende a descoberto (ou inverte para vendido)
+  quando fica sobrecomprado (>70). Objetivo: validar o calculo do
+  RSI/IFR classico de Wilder. }
+var
+    ifr : Float;
+begin
+    ifr := IFR(14);
+
+    if CurrentBar > 20 then begin
+        if ifr < 30 then begin
+            if HasPosition and IsSold then
+                BuyToCoverAtMarket(1);
+            if not HasPosition then
+                BuyAtMarket(1);
+        end
+        else if ifr > 70 then begin
+            if HasPosition and IsBought then
+                SellAtMarket(1);
+            if not HasPosition then
+                SellShortAtMarket(1);
+        end;
+    end;
+end.

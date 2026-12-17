@@ -1,0 +1,37 @@
+{ Caso 10: Stop + Take Profit (gerenciamento de posicao) - compra a
+  mercado, depois protege a posicao com uma ordem de stop (perda, 150
+  pontos abaixo da entrada, via SellShortStop) e uma ordem limitada
+  (alvo, 300 pontos acima, via SellShortLimit) pendentes ao mesmo tempo,
+  como um bracket manual. Como o motor neta ordens contra a posicao
+  aberta, qualquer uma das duas FECHA a compra original (nao abre uma
+  posicao vendida nova) quando executada. Assim que uma das duas ordens
+  executa, cancela a que sobrou e encerra o caso (sem reentrar).
+
+  NOTA: NTSL nao possui funcoes nativas de "stop loss"/"take profit"
+  (nada parecido aparece no manual, e nao existe "SellLimit"/"SellStop"
+  genericos para fechar uma compra - so os equivalentes de abertura de
+  venda a descoberto, SellShortLimit/SellShortStop, que fecham a compra
+  existente por neteio antes de abrir qualquer posicao nova). Objetivo:
+  validar essa composicao (duas ordens pendentes simultaneas, uma
+  cancelando a outra). }
+var
+    entrada : Float;
+    protegido, feito : Boolean;
+begin
+    if not feito then begin
+        if not HasPosition then begin
+            if not protegido then
+                BuyAtMarket(1)
+            else begin
+                CancelPendingOrders;
+                feito := True;
+            end;
+        end
+        else if not protegido then begin
+            entrada := BuyPrice;
+            SellShortStop(entrada - 150, entrada - 150, 1);
+            SellShortLimit(entrada + 300, 1);
+            protegido := True;
+        end;
+    end;
+end.

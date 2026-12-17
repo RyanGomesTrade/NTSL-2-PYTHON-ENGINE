@@ -1,0 +1,21 @@
+{ Caso 7: Stop ATR - compra a mercado na primeira barra e fecha (uma
+  unica vez) quando o Close fecha abaixo do nivel de stop dinamico
+  baseado em ATR (StopATR(2,14,0)). Objetivo: validar um stop dinamico
+  (que se move com a volatilidade do ativo), sem envolver sinais de
+  entrada baseados em indicador. }
+var
+    nivelStop : Float;
+    jaSaiu : Boolean;
+begin
+    if not jaSaiu then begin
+        if not HasPosition then
+            BuyAtMarket(1)
+        else begin
+            nivelStop := StopATR(2, 14, 0);
+            if Close < nivelStop then begin
+                SellAtMarket(1);
+                jaSaiu := True;
+            end;
+        end;
+    end;
+end.

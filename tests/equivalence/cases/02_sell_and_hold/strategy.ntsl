@@ -1,0 +1,19 @@
+{ Caso 2: Sell & Hold - venda a descoberto na primeira barra, recompra
+  (BuyToCoverAtMarket) numa barra fixa no meio do periodo, sem reentrar
+  depois. Objetivo: validar venda a descoberto E o fechamento via
+  recompra (P&L realizado), complementando o Caso 1 (que nunca fecha a
+  posicao). }
+input
+    BarSaida(5368);
+var
+    feito : Boolean;
+begin
+    if not feito then begin
+        if not HasPosition then
+            SellShortAtMarket(1)
+        else if CurrentBar = BarSaida then begin
+            BuyToCoverAtMarket(1);
+            feito := True;
+        end;
+    end;
+end.

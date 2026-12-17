@@ -1,0 +1,8 @@
+{
+    "description": "Compra a mercado + SellStop(-150)/SellLimit(+300) simultaneos (bracket manual); cancela a ordem restante ao ser executada. Valida gerenciamento de posicao com Stop e Limit.",
+    "symbol": "WINFUT",
+    "timeframe": "M1",
+    "candles_file": "../../data/sintetico_1min.csv",
+    "initial_capital": 100000,
+    "default_quantity": 1
+}

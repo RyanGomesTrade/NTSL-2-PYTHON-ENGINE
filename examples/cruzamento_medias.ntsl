@@ -1,0 +1,18 @@
+{ Exemplo didatico: cruzamento de duas medias, sempre a mercado.
+  Serve para mostrar como rodar o motor, nao para operar. }
+input
+  Curta(9);
+  Longa(21);
+var
+  mCurta, mLonga : Float;
+begin
+  mCurta := Media(Curta, Close);
+  mLonga := Media(Longa, Close);
+  if CurrentBar > Longa then
+  begin
+    if (mCurta > mLonga) and (mCurta[1] <= mLonga[1]) and (not IsBought) then
+      BuyAtMarket(1);
+    if (mCurta < mLonga) and IsBought then
+      SellToCoverAtMarket(1);
+  end;
+end.

@@ -1,0 +1,25 @@
+{ Caso 5: Bandas de Bollinger (2 desvios, 20 periodos) - compra (ou
+  inverte para comprado) quando o Close fecha abaixo da banda inferior;
+  vende a descoberto (ou inverte) quando fecha acima da banda superior.
+  Objetivo: validar o indicador com desvio padrao (BollingerBands). }
+var
+    superior, inferior : Float;
+begin
+    superior := BollingerBands(2, 20, 0);
+    inferior := BollingerBands(2, 20, 0)|1|;
+
+    if CurrentBar > 25 then begin
+        if Close < inferior then begin
+            if HasPosition and IsSold then
+                BuyToCoverAtMarket(1);
+            if not HasPosition then
+                BuyAtMarket(1);
+        end
+        else if Close > superior then begin
+            if HasPosition and IsBought then
+                SellAtMarket(1);
+            if not HasPosition then
+                SellShortAtMarket(1);
+        end;
+    end;
+end.

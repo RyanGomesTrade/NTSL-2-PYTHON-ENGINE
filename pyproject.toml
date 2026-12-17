@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the-south-krenak-ntsl-engine"
+version = "0.1.0"
+description = "Compilador, runtime e simulador de estrategias NTSL (Profit) em Python"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = ["pandas>=2.0.0", "numpy>=1.24.0", "chardet>=5.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-xdist>=3.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: testes rapidos e isolados",
+    "integration: testes com varios componentes",
+    "slow: testes demorados",
+    "orders: ordens",
+    "position: posicao",
+    "portfolio: carteira",
+    "broker: corretora simulada",
+    "execution: motor de execucao",
+]

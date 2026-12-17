@@ -1,0 +1,8 @@
+{
+    "description": "IFR/RSI(14) - compra sobrevendido (<30), vende a descoberto sobrecomprado (>70). Valida o calculo do RSI.",
+    "symbol": "WINFUT",
+    "timeframe": "M1",
+    "candles_file": "../../data/sintetico_1min.csv",
+    "initial_capital": 100000,
+    "default_quantity": 1
+}

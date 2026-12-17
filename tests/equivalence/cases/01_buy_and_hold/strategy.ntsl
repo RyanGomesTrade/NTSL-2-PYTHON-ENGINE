@@ -1,0 +1,7 @@
+{ Caso 1: Buy & Hold - compra a mercado na primeira barra disponivel e
+  mantem a posicao ate o fim do periodo. Objetivo: validar ordens a
+  mercado e P&L basico, isolado de qualquer indicador. }
+begin
+    if not HasPosition then
+        BuyAtMarket(1);
+end.
