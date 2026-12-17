@@ -1,6 +1,6 @@
 """Instrument specification and PnL/equity/drawdown conversion.
 
-This package is the single place South Krenak is allowed to convert a raw
+This package is the single place NTSL2PY is allowed to convert a raw
 price-point figure into a currency figure. It exists because an audit
 (the development history's Rodada 21/22 history) found FOUR
 independent, redundant reimplementations of `(exit - entry) * qty`

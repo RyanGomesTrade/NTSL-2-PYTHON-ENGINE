@@ -218,7 +218,7 @@ class TestAccentInsensitiveBuiltinLookup:
     (manual NTSL (Nelogica) 16191: "Funcao Media(Periodo: Integer;
     TipoSerie: Serie): Float;"); "Média" only ever appears in the
     manual as the Portuguese word for the concept, never as the
-    callable identifier. South Krenak previously rejected the accented
+    callable identifier. NTSL2PY previously rejected the accented
     spelling with "Undefined function: 'Média'" (S013) since only the
     unaccented key was registered. fold_builtin_name() now strips
     combining diacritics before the case-insensitive lookup.

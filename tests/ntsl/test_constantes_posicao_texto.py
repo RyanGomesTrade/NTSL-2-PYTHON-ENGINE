@@ -1,9 +1,9 @@
 """Constantes de posicao de texto do manual (18.10 HorizontalLineCustom):
 tpTopLeft, tpTopRight, tpBottomLeft, tpBottomRight.
 
-O manual lista so os nomes; os valores 0..3 sao convencao interna do South Krenak
-(o South Krenak nao desenha). Antes desta correcao, um indicador que usasse
-``tpTopRight`` nao compilava no South Krenak, embora seja NTSL valido no Profit.
+O manual lista so os nomes; os valores 0..3 sao convencao interna do NTSL2PY
+(o NTSL2PY nao desenha). Antes desta correcao, um indicador que usasse
+``tpTopRight`` nao compilava no NTSL2PY, embora seja NTSL valido no Profit.
 """
 from datetime import datetime, timedelta
 from decimal import Decimal

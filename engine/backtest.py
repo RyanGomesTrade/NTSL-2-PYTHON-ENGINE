@@ -1,5 +1,5 @@
 """
-South Krenak Backtest Engine - Unified Execution Core
+NTSL2PY Backtest Engine - Unified Execution Core
 
 The Strategy Runtime is now the execution core, integrating:
 - Strategy lifecycle management
@@ -72,11 +72,11 @@ from .instruments import InstrumentSpec, PnLCalculator
 logger = logging.getLogger(__name__)
 
 # Backtest-specific logger
-backtest_logger = logging.getLogger("south_krenak.backtest")
-ntsl_logger = logging.getLogger("south_krenak.ntsl")
-execution_logger = logging.getLogger("south_krenak.execution")
-portfolio_logger = logging.getLogger("south_krenak.portfolio")
-risk_logger = logging.getLogger("south_krenak.risk")
+backtest_logger = logging.getLogger("ntsl2py.backtest")
+ntsl_logger = logging.getLogger("ntsl2py.ntsl")
+execution_logger = logging.getLogger("ntsl2py.execution")
+portfolio_logger = logging.getLogger("ntsl2py.portfolio")
+risk_logger = logging.getLogger("ntsl2py.risk")
 
 
 @dataclass

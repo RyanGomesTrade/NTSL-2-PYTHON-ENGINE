@@ -1377,7 +1377,7 @@ class TestScriptReactsAgainAfterASameBarClose:
     .ntsl shows real entries filling right after a same-bar close, using
     THAT SAME bar's own close to re-decide (2026-06-23 11:15->11:30: a
     position opens and closes within bar 11:15, and Profit's very next
-    entry fills at bar 11:30's open - one bar earlier than South Krenak, which
+    entry fills at bar 11:30's open - one bar earlier than NTSL2PY, which
     only gets to check "not HasPosition" again on bar 11:30's OWN script
     pass, one bar after Profit already re-entered).
 

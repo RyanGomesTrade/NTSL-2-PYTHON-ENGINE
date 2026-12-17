@@ -1,7 +1,7 @@
 """Validacao cruzada do motor de backtesting.
 
 Objetivo:
-- Verificar que o motor South Krenak produz resultados consistentes
+- Verificar que o motor NTSL2PY produz resultados consistentes
 - Detectar bugs de lookahead, preenchimento, order execution
 
 Estrategias de validacao:

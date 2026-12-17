@@ -1,7 +1,7 @@
 """
-NTSL Strategy Adapter - Bridges NTSL Runtime to South Krenak Strategy System
+NTSL Strategy Adapter - Bridges NTSL Runtime to NTSL2PY Strategy System
 
-Allows NTSL strategies to run within the South Krenak backtesting engine
+Allows NTSL strategies to run within the NTSL2PY backtesting engine
 by implementing the Strategy interface and delegating to NTSLRuntime.
 """
 from dataclasses import dataclass
@@ -37,7 +37,7 @@ class NTSLStrategy(Strategy):
     """
     Strategy adapter for NTSL strategies.
     
-    This class implements the South Krenak Strategy interface and delegates
+    This class implements the NTSL2PY Strategy interface and delegates
     bar processing, order execution, and position management to the
     underlying NTSLRuntime.
     

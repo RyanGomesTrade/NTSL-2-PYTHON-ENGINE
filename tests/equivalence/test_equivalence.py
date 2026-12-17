@@ -1,6 +1,6 @@
-"""South Krenak <-> Profit Pro equivalence suite.
+"""NTSL2PY <-> Profit Pro equivalence suite.
 
-Runs each case under tests/equivalence/cases/ through the real South Krenak
+Runs each case under tests/equivalence/cases/ through the real NTSL2PY
 compile+runtime pipeline (see harness.py) and checks two independent
 things:
 
@@ -151,7 +151,7 @@ def test_against_profit_reference(case):
 
 
 # ---------------------------------------------------------------------------
-# Case-specific invariants (South Krenak-only correctness, no Profit data needed)
+# Case-specific invariants (NTSL2PY-only correctness, no Profit data needed)
 # ---------------------------------------------------------------------------
 
 def test_buy_and_hold_invariants():
@@ -174,7 +174,7 @@ def test_buy_and_hold_invariants():
     assert trade.exit_time is None, "A posicao nunca e fechada neste caso - deve seguir aberta ate o fim."
     expected_pnl = (candles[-1].close - trade.entry_price) * trade.quantity
     assert trade.pnl == expected_pnl, (
-        f"P&L de Buy & Hold e pura aritmetica: esperado {expected_pnl}, South Krenak deu {trade.pnl}."
+        f"P&L de Buy & Hold e pura aritmetica: esperado {expected_pnl}, NTSL2PY deu {trade.pnl}."
     )
     assert result.final_equity == config["initial_capital"] + expected_pnl
 
@@ -200,7 +200,7 @@ def test_sell_and_hold_invariants():
     expected_pnl = trade.entry_price - trade.exit_price  # short: lucro = entrada - saida
     assert trade.pnl == expected_pnl, (
         f"P&L de uma venda a descoberto fechada e pura aritmetica (entrada-saida): "
-        f"esperado {expected_pnl}, South Krenak deu {trade.pnl}."
+        f"esperado {expected_pnl}, NTSL2PY deu {trade.pnl}."
     )
     assert result.final_equity == config["initial_capital"] + expected_pnl
 
@@ -209,7 +209,7 @@ def test_ema_cross_invariants():
     """Independently re-validated (see session notes) against a Python
     reference EMA over the FULL 10737-bar dataset: all 486 crossover
     bars produced by an independent walk-forward EMA(9)/EMA(21)
-    recomputation match South Krenak's own trade SIGNAL bars exactly (that
+    recomputation match NTSL2PY's own trade SIGNAL bars exactly (that
     validation predates the Round 20 next-bar-fill fix, so it checked
     signal timing, not fill timing - fill timing is covered generically
     by _assert_reversal_trade_mechanics below). That expensive double-

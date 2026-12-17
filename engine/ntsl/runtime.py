@@ -1,6 +1,6 @@
 """NTSL Runtime engine (Sprint 11.6).
 
-Executes NTSL strategies bar-by-bar, integrating with the South Krenak
+Executes NTSL strategies bar-by-bar, integrating with the NTSL2PY
 Quant Lab BacktestEngine, Portfolio, and execution layer.
 
 Responsibilities:
@@ -77,13 +77,13 @@ from engine.instruments import InstrumentSpec, PnLCalculator
 # the development history), this made a run that should take
 # well under a minute take 30+ minutes, entirely on logging overhead
 # with zero debugging value in a normal run. INFO matches the sibling
-# "south_krenak.ntsl" logger's existing default; DEBUG remains available by
+# "ntsl2py.ntsl" logger's existing default; DEBUG remains available by
 # raising these loggers' level at runtime for an actual debugging
 # session.
-logging.getLogger("south_krenak.ntsl.runtime").setLevel(logging.INFO)
-logging.getLogger("south_krenak.ntsl").setLevel(logging.INFO)
-logging.getLogger("south_krenak.ntsl.execution").setLevel(logging.INFO)
-logging.getLogger("south_krenak.ntsl.position").setLevel(logging.INFO)
+logging.getLogger("ntsl2py.ntsl.runtime").setLevel(logging.INFO)
+logging.getLogger("ntsl2py.ntsl").setLevel(logging.INFO)
+logging.getLogger("ntsl2py.ntsl.execution").setLevel(logging.INFO)
+logging.getLogger("ntsl2py.ntsl.position").setLevel(logging.INFO)
 
 # Create console handler with custom formatter for NTSL runtime
 ntsl_handler = logging.StreamHandler(sys.stdout)
@@ -95,17 +95,17 @@ ntsl_formatter = logging.Formatter(
 ntsl_handler.setFormatter(ntsl_formatter)
 
 # Add handler to ntsl loggers (if not already added)
-for logger_name in ["south_krenak.ntsl.runtime", "south_krenak.ntsl", "south_krenak.ntsl.execution", "south_krenak.ntsl.position"]:
+for logger_name in ["ntsl2py.ntsl.runtime", "ntsl2py.ntsl", "ntsl2py.ntsl.execution", "ntsl2py.ntsl.position"]:
     lg = logging.getLogger(logger_name)
     if not lg.handlers:
         lg.addHandler(ntsl_handler)
         lg.propagate = False
 
 # Module loggers
-logger = logging.getLogger("south_krenak.ntsl.runtime")
-ntsl_logger = logging.getLogger("south_krenak.ntsl")
-execution_logger = logging.getLogger("south_krenak.ntsl.execution")
-position_logger = logging.getLogger("south_krenak.ntsl.position")
+logger = logging.getLogger("ntsl2py.ntsl.runtime")
+ntsl_logger = logging.getLogger("ntsl2py.ntsl")
+execution_logger = logging.getLogger("ntsl2py.ntsl.execution")
+position_logger = logging.getLogger("ntsl2py.ntsl.position")
 
 from .ast_nodes import (
     ArrayAccessExpression,
@@ -236,7 +236,7 @@ class AssetRef:
     """A declared multi-asset reference (manual NTSL (Nelogica) 4.4's
     "Correlacao de multiplos ativos" resource, e.g. ``const WDO =
     Asset("WDOFUT", feedBMF);``). Carries only the ticker/feed it was
-    constructed with - South Krenak loads a single symbol's OHLCV per
+    constructed with - NTSL2PY loads a single symbol's OHLCV per
     backtest, so there is no real market data available for any OTHER
     asset than the one the runtime is currently processing. Member
     access (``WDO.close``) and GetAsset/GetFeed honor this: they answer
@@ -436,7 +436,7 @@ class PendingOrder:
       ~line 1368): a signal computed from bar N's close can only result
       in an order reaching the market starting from bar N+1, not bar N
       itself. Confirmed against a real Profit Pro trade log: 22 of 24
-      matched entries filled ~60-62s (one M1 bar) later than South Krenak did,
+      matched entries filled ~60-62s (one M1 bar) later than NTSL2PY did,
       at prices consistent with bar N+1's Open.
 
     Both are fixed by queuing every order type here instead of filling
@@ -620,7 +620,7 @@ class BuiltinDispatcher:
             # inteiro (reproduzido: estrategia_H.ntsl, WIN 1min e 15min,
             # run abortada na primeira barra em que isso acontece).
             # O Profit Pro real nao mata a estrategia por causa disso,
-            # entao propagar a excecao e divergencia do South Krenak, nao
+            # entao propagar a excecao e divergencia do NTSL2PY, nao
             # fidelidade. Devolver 0 mantem a banda colada na media na
             # barra degenerada e a estrategia seguindo.
             valor = self._to_decimal(args[0])
@@ -1114,12 +1114,12 @@ class BuiltinDispatcher:
             if args and isinstance(args[0], AssetRef):
                 return args[0].feed
             # No real feed/exchange metadata is available for the
-            # currently-loaded symbol itself (South Krenak only has its OHLCV,
+            # currently-loaded symbol itself (NTSL2PY only has its OHLCV,
             # not its exchange classification) - honest empty default
             # rather than a guessed feed name.
             return ""
         if lower == "assethasvalue":
-            # AssetHasValue(Asset) - manual NTSL (Nelogica) 25.1. South Krenak
+            # AssetHasValue(Asset) - manual NTSL (Nelogica) 25.1. NTSL2PY
             # loads exactly one symbol's market data per backtest, so this
             # can only honestly be True for that same symbol - any other
             # declared Asset genuinely has no data here, not a fabricated
@@ -1489,7 +1489,7 @@ class BuiltinDispatcher:
             # Reproduced for real (estrategia_B.ntsl, WIN, the
             # exact same 4-month period): the script gates every entry
             # on SlowStochastic(14) crossing 30/70 - with the SlowK
-            # substitution South Krenak traded 129-184 times; the user's real
+            # substitution NTSL2PY traded 129-184 times; the user's real
             # Profit Pro automated backtest over the identical period
             # traded zero times.
             periodo = int(args[0])
@@ -3838,7 +3838,7 @@ class BuiltinDispatcher:
         "M1": 1, "M5": 5, "M15": 15, "M30": 30,
         "H1": 60, "H4": 240, "D1": 1440, "W1": 10080, "MN": 43200,
         # Box Renko nao tem duracao: BarDuration = 0, e RS_BarsPerDay cai no
-        # guarda de divisao (1). Convencao do South Krenak, nao conferida contra o
+        # guarda de divisao (1). Convencao do NTSL2PY, nao conferida contra o
         # Profit - engine/renko/construtor.py.
         "RENKO": 0,
     }
@@ -3873,7 +3873,7 @@ class BuiltinDispatcher:
 
     def _bartype(self) -> Decimal:
         """Bartype() - manual NTSL (Nelogica) 15.4. The manual gives no
-        numeric codes for this - internal South Krenak convention (0=intraday,
+        numeric codes for this - internal NTSL2PY convention (0=intraday,
         1=daily, 2=weekly, 3=monthly), documented assumption, unverified
         against Profit's real codes."""
         cc = self.runtime._current_candle
@@ -3934,7 +3934,7 @@ class BuiltinDispatcher:
         YYYYMMDD out" (no actual conversion), which cannot be the real
         behavior - almost certainly a copy-paste error from a neighboring
         section. Implemented as the natural counterpart to ELDate(): a
-        1YYMMDD South Krenak-native date IN, a full 4-digit-year YYYYMMDD OUT -
+        1YYMMDD NTSL2PY-native date IN, a full 4-digit-year YYYYMMDD OUT -
         documented assumption, unconfirmed against the manual."""
         year, month, day = self._decode_date(date_val)
         return Decimal(f"{year:04d}{month:02d}{day:02d}")
@@ -4176,7 +4176,7 @@ class NTSLRuntime:
             program: The compiled :class:`ProgramNode` AST.
             config: Optional :class:`RuntimeConfig`. Defaults used if None.
             source: Raw NTSL source code (keyword-only; compiles if program is None).
-            context: Optional :class:`StrategyContext` from The South Krenak NTSL Engine.
+            context: Optional :class:`StrategyContext` from NTSL 2 PYTHON ENGINE.
                 Provides access to portfolio, execution engine, data feed,
                 indicators.
             input_overrides: Optional dict mapping input parameter names to
@@ -5123,7 +5123,7 @@ class NTSLRuntime:
 
     def _current_symbol(self) -> str:
         """The ticker of the symbol this runtime is actually processing
-        (the current candle's own `symbol`) - the one asset South Krenak has
+        (the current candle's own `symbol`) - the one asset NTSL2PY has
         real data for in a given backtest. Used by GetAsset()/
         AssetHasValue()/_eval_member_access to answer multi-asset
         (manual NTSL (Nelogica) 4.4) queries honestly."""
@@ -5246,7 +5246,7 @@ class NTSLRuntime:
     # mathematical constants). The manual documents these constants by
     # name only, without numeric values, EXCEPT colors (already had real
     # values here) - for order-side/order-type/option-type the numbering
-    # below is South Krenak's own internal convention (0-based, in the order
+    # below is NTSL2PY's own internal convention (0-based, in the order
     # the manual lists them), not a documented Profit value; scripts only
     # ever compare/pass the named constant, never a literal number, so
     # this is safe as long as it's used consistently (see SendOrder).
@@ -5290,7 +5290,7 @@ class NTSLRuntime:
     }
     # TextPosition of HorizontalLineCustom/LineSegment (manual 18.10): the
     # manual lists only the names, so 0..3 (in the manual's order) is
-    # South Krenak's own convention - South Krenak never draws, it only passes the value
+    # NTSL2PY's own convention - NTSL2PY never draws, it only passes the value
     # through to the trace.
     _TEXT_POSITION_VALUES: Dict[str, int] = {
         "tptopleft": 0, "tptopright": 1, "tpbottomleft": 2, "tpbottomright": 3,
@@ -5768,7 +5768,7 @@ class NTSLRuntime:
         `WDO.GetAsset` would have returned Close's value. Now resolves
         `object_name` to its declared AssetRef (see the `Asset(...)`
         builtin) and honors it: series members answer correctly only
-        when the AssetRef's ticker matches the symbol South Krenak actually has
+        when the AssetRef's ticker matches the symbol NTSL2PY actually has
         data for in this backtest (_current_symbol) - any OTHER asset
         gets a documented 0, never fabricated data."""
         member = node.member_name.lower()
@@ -5908,7 +5908,7 @@ class NTSLRuntime:
         estrategia_A.ntsl (2026-06-23 11:15->11:30):
         a position opens and closes within bar 11:15 there, and the
         very next real entry fills at bar 11:30's open - one bar
-        earlier than South Krenak, which only gets to re-check "not
+        earlier than NTSL2PY, which only gets to re-check "not
         HasPosition" on bar 11:30's OWN script pass (SinalCompra was
         confirmed still True at 11:15's own close too, directly
         instrumented - this is not a signal/indicator bug, purely a
@@ -6450,7 +6450,7 @@ class NTSLRuntime:
             # starting from the NEXT bar ("so sabemos que um candle foi
             # finalizado quando o proximo iniciar"), confirmed against a
             # real Profit Pro trade log (22/24 matched trades filled
-            # ~60-62s - one M1 bar - later than South Krenak did). Limit/Stop
+            # ~60-62s - one M1 bar - later than NTSL2PY did). Limit/Stop
             # orders had the same "fills immediately regardless of price"
             # bug, fixed the same way, in an earlier round.
             self._pending_orders.append(PendingOrder(
@@ -6949,7 +6949,7 @@ class NTSLRuntime:
         WINV26 15min, 2026-06-22 10:15): Profit Pro entered a long at
         176595 and hit its 130pt target at 176725 within that SAME
         15-min candle (duration "-" in the export - the candle's own
-        high of 177195 comfortably covers it). South Krenak entered at the
+        high of 177195 comfortably covers it). NTSL2PY entered at the
         identical 176595 but, lacking this check, only closed at the
         NEXT candle's open (176965, 370pts later than the real fill) -
         and that single delayed exit cascaded into a completely
@@ -7120,7 +7120,7 @@ class NTSLRuntime:
         long as the script keeps re-declaring it, which for this
         pattern is every single bar the position stays open. Confirmed
         against a real 543-trade Profit Pro export of
-        estrategia_A.ntsl: 39% of South Krenak's trades blew
+        estrategia_A.ntsl: 39% of NTSL2PY's trades blew
         through their fixed -400pt stop by up to -4360pts (one held
         over a weekend) instead of stopping out, in BOTH execution
         paths. The five tests this fix's predecessor (Rodada 49) added

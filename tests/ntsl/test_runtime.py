@@ -1231,7 +1231,7 @@ class TestSlowStochasticIsNotSlowK:
     Reproduced for real (estrategia_B.ntsl, WIN 15min, the
     same 4-month period the user ran through Profit Pro's own automated
     backtest): the script gates every entry on SlowStochastic(14)
-    crossing 30/70 - with the SlowK substitution South Krenak traded 129
+    crossing 30/70 - with the SlowK substitution NTSL2PY traded 129
     times; fixed, 101 times. Real Profit Pro traded zero times over the
     same period, so this fix narrows but does not fully close that gap -
     flagged honestly as a real, partial improvement, not a complete
@@ -1424,7 +1424,7 @@ class TestAccentedBuiltinName:
     the Portuguese accent) and confirmed it compiles and runs
     unmodified in real Profit Pro. The manual's own function name is
     unaccented (manual NTSL (Nelogica) 16191), but the real compiler
-    tolerates the accented spelling as a synonym. South Krenak previously
+    tolerates the accented spelling as a synonym. NTSL2PY previously
     rejected it at compile time with "Undefined function: 'Média'"
     (S013)."""
 

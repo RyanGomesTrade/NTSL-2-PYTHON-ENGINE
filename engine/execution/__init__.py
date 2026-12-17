@@ -1,5 +1,5 @@
 """
-The South Krenak NTSL Engine - Execution Engine Package
+NTSL 2 PYTHON ENGINE - Execution Engine Package
 
 Professional-grade order execution simulator for backtesting.
 Simulates real broker behavior with candle-by-candle processing.

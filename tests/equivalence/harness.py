@@ -1,9 +1,9 @@
-"""Shared harness for the South Krenak <-> Profit Pro equivalence test suite.
+"""Shared harness for the NTSL2PY <-> Profit Pro equivalence test suite.
 
 This module has three jobs:
 
 1. Run a real NTSL script (source text) over a real historical candle
-   series through the ACTUAL South Krenak compile+runtime path (the same
+   series through the ACTUAL NTSL2PY compile+runtime path (the same
    Lexer/Parser/SemanticAnalyzer/DiagnosticsEngine/NTSLRuntime pipeline a
    real backtest uses - not a simplified stand-in), and record every
    fill via NTSLRuntime.register_fill_callback() into a trade list and a
@@ -16,10 +16,10 @@ This module has three jobs:
    explicitly (`reference_available=False`) rather than silently
    reporting a pass.
 
-3. Diff a South Krenak run against a Profit reference trade-by-trade and
+3. Diff a NTSL2PY run against a Profit reference trade-by-trade and
    report the FIRST divergence (entry time, exit time, direction, entry
    price, exit price, P&L), matching the format used throughout this
-   project's manual-vs-South Krenak validation.
+   project's manual-vs-NTSL2PY validation.
 """
 from __future__ import annotations
 
@@ -114,7 +114,7 @@ def load_candles(csv_path: Path, symbol: str, timeframe: str = "M1") -> List[Can
 @dataclass
 class Trade:
     """One complete round trip (flat -> position -> flat), built by
-    pairing FillEvents in KrenakTradeRecorder. Mirrors the fields a
+    pairing FillEvents in EngineTradeRecorder. Mirrors the fields a
     Profit Pro trade report exposes, for a direct field-by-field diff."""
 
     direction: str  # "compra" (long) or "venda" (short)
@@ -263,7 +263,7 @@ def run_strategy(
     session_end_time: int = 1758,
 ) -> RunResult:
     """Compile and run an NTSL script over `candles` through the real
-    South Krenak pipeline, returning the resulting trades + equity curve.
+    NTSL2PY pipeline, returning the resulting trades + equity curve.
 
     flatten_at_session_end/session_end_time mirror Profit Pro's "Zerar
     Posicao" platform option (manual NTSL (Nelogica) ~line 1446) - see
@@ -441,31 +441,31 @@ class FieldDiff:
 @dataclass
 class TradeDiff:
     """Comparison for one trade slot (1-based index into the longer of
-    the two trade lists). profit_trade/krenak_trade is None when that
+    the two trade lists). profit_trade/engine_trade is None when that
     side simply has no trade at this slot (a trade count mismatch) -
     that is itself shown, not silently skipped."""
 
     trade_index: int
     profit_trade: Optional[Trade]
-    krenak_trade: Optional[Trade]
+    engine_trade: Optional[Trade]
     fields: List[FieldDiff] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
-        if self.profit_trade is None or self.krenak_trade is None:
+        if self.profit_trade is None or self.engine_trade is None:
             return False
         return all(f.within_tolerance for f in self.fields)
 
     def format(self) -> str:
-        if self.krenak_trade is None:
-            return f"Trade {self.trade_index}: presente no Profit, AUSENTE no South Krenak. Profit={self.profit_trade}"
+        if self.engine_trade is None:
+            return f"Trade {self.trade_index}: presente no Profit, AUSENTE no NTSL2PY. Profit={self.profit_trade}"
         if self.profit_trade is None:
-            return f"Trade {self.trade_index}: presente no South Krenak, AUSENTE no Profit. South Krenak={self.krenak_trade}"
+            return f"Trade {self.trade_index}: presente no NTSL2PY, AUSENTE no Profit. NTSL2PY={self.engine_trade}"
         lines = [f"Trade {self.trade_index}:"]
         for f in self.fields:
             delta_txt = f"  delta={_format_delta(f.delta)}" if f.delta is not None else ""
             lines.append(
-                f"  {f.field}: Profit={f.expected}  South Krenak={f.actual}  [{f.status()}]{delta_txt}"
+                f"  {f.field}: Profit={f.expected}  NTSL2PY={f.actual}  [{f.status()}]{delta_txt}"
             )
         return "\n".join(lines)
 
@@ -475,12 +475,12 @@ class ComparisonReport:
     reference_available: bool
     case_name: str
     profit_count: int = 0
-    krenak_count: int = 0
+    engine_count: int = 0
     trades: List[TradeDiff] = field(default_factory=list)
 
     @property
     def trade_count_match(self) -> bool:
-        return self.profit_count == self.krenak_count
+        return self.profit_count == self.engine_count
 
     @property
     def ok(self) -> bool:
@@ -501,7 +501,7 @@ class ComparisonReport:
         human needs to actually look at the comparison."""
         lines = [
             self.case_name.upper(),
-            f"Profit: {self.profit_count} operacoes | South Krenak: {self.krenak_count} operacoes"
+            f"Profit: {self.profit_count} operacoes | NTSL2PY: {self.engine_count} operacoes"
             + ("" if self.trade_count_match else "  [NUMERO DE OPERACOES DIVERGENTE]"),
             "",
         ]
@@ -548,18 +548,18 @@ def compare(
         reference_available=True,
         case_name=case_name,
         profit_count=len(reference.trades),
-        krenak_count=len(result.trades),
+        engine_count=len(result.trades),
     )
 
     n = max(len(result.trades), len(reference.trades))
     for i in range(n):
-        krenak_trade = result.trades[i] if i < len(result.trades) else None
+        engine_trade = result.trades[i] if i < len(result.trades) else None
         profit_trade = reference.trades[i] if i < len(reference.trades) else None
-        trade_diff = TradeDiff(trade_index=i + 1, profit_trade=profit_trade, krenak_trade=krenak_trade)
+        trade_diff = TradeDiff(trade_index=i + 1, profit_trade=profit_trade, engine_trade=engine_trade)
 
-        if krenak_trade is not None and profit_trade is not None:
+        if engine_trade is not None and profit_trade is not None:
             for f in _TRADE_FIELDS:
-                a_val, e_val = getattr(krenak_trade, f), getattr(profit_trade, f)
+                a_val, e_val = getattr(engine_trade, f), getattr(profit_trade, f)
                 if a_val == e_val:
                     trade_diff.fields.append(FieldDiff(field=f, expected=e_val, actual=a_val))
                     continue

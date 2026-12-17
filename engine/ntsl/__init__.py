@@ -1,4 +1,4 @@
-"""NTSL compiler package for The South Krenak NTSL Engine.
+"""NTSL compiler package for NTSL 2 PYTHON ENGINE.
 
 Implements the NTSL (Nelogica Trading System Language) compiler in
 stages.  This package provides the complete lexical analysis (Sprint 11.1)

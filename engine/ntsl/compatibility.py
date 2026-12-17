@@ -9,7 +9,7 @@ documented in the NTSL manual.  Provides:
     - UnsupportedFeatureError: raised when unsupported syntax is
       encountered (never silently ignored).
 
-The compatibility layer is the bridge between the South Krenak NTSL compiler
+The compatibility layer is the bridge between the NTSL2PY compiler
 and the official Nelogica Profit NTSL implementation.
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ class SupportLevel(str, Enum):
         PARTIAL: Partially supported, with documented limitations.
         UNSUPPORTED: Not supported, will raise an error.
         PLANNED: Planned for future implementation.
-        NOT_APPLICABLE: Not applicable to South Krenak context.
+        NOT_APPLICABLE: Not applicable to NTSL2PY context.
     """
 
     FULL = "full"
@@ -120,7 +120,7 @@ class UnsupportedFeatureError(Exception):
 class CompatibilityMatrix:
     """Matrix of all NTSL features and their support levels.
 
-    This is the single source of truth for what the South Krenak NTSL
+    This is the single source of truth for what the NTSL2PY
     compiler supports compared to the official Nelogica Profit NTSL.
 
     The matrix is organized by category:
@@ -633,7 +633,7 @@ class CompatibilityMatrix:
                 "In backtest mode, plot values are stored but not rendered",
                 "Chart rendering requires Profit Pro integration",
             ],
-            migration_note="Plot data is available in backtest results. For chart rendering, use South Krenak API.",
+            migration_note="Plot data is available in backtest results. For chart rendering, use NTSL2PY API.",
         ))
         self._add(CompatibilityFeature(
             name="paint-bar",

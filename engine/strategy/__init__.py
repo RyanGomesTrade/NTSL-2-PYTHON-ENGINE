@@ -1,5 +1,5 @@
 """
-The South Krenak NTSL Engine - Phase 5: Strategy Runtime
+NTSL 2 PYTHON ENGINE - Phase 5: Strategy Runtime
 
 Professional strategy execution framework integrating:
 - Market Data Feed
@@ -189,4 +189,4 @@ __all__ = [
 ]
 
 __version__ = '5.0.0'
-__author__ = 'The South Krenak NTSL Engine'
+__author__ = 'NTSL 2 PYTHON ENGINE'

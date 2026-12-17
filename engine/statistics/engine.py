@@ -357,7 +357,7 @@ def _drawdown_episodes(
     """Each episode: (peak_value, trough_value, trough_pct, start_ts, end_ts).
     start_ts is when the running peak was set (drawdown begins); end_ts
     is when equity recovers back to that peak, or the last point if it
-    never recovers. Ranked by trough_pct - a documented, South Krenak-owned
+    never recovers. Ranked by trough_pct - a documented, NTSL2PY-owned
     convention, not required to match backtesting.py's internal one."""
     episodes: List[Tuple[Decimal, Decimal, Decimal, datetime, datetime]] = []
     if not points:

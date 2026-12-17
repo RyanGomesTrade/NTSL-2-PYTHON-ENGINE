@@ -720,7 +720,7 @@ def fold_builtin_name(name: str) -> str:
     TipoSerie: Serie): Float;"; "Média" only ever appears as the
     Portuguese word for the concept, never as the callable identifier)
     but the real compiler tolerates the accented spelling as a
-    synonym. South Krenak rejected it with "Undefined function: 'Média'"
+    synonym. NTSL2PY rejected it with "Undefined function: 'Média'"
     (S013) since only the unaccented key was registered.
 
     Strips combining diacritics (NFKD decomposition) before

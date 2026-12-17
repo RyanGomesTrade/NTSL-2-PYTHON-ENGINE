@@ -16,7 +16,7 @@ AS REGRAS (hipotese H1, engine/renko/construtor.py). Tudo em ticks inteiros. Com
   desde o fechamento do box anterior (ela veio ANTES do fechamento) e
   maxima = o fechamento; o de baixa e o espelho. Calibrado em 16/11/2026
   contra os topos/fundos reais de uma estrategia (exports do Profit, WINZ26):
-  com sombra o South Krenak reproduz 60-66% dos niveis exatos, sem sombra 12-16%
+  com sombra o NTSL2PY reproduz 60-66% dos niveis exatos, sem sombra 12-16%
   - o Renko do Profit tem sombra. `sombra=False` da o corpo puro (VERSAO 1).
 - antes do primeiro box a referencia e a abertura do primeiro minuto, e o
   primeiro box nasce n ticks acima ou abaixo dela.

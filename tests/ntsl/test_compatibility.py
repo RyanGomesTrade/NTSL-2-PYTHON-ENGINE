@@ -203,9 +203,9 @@ class TestUnsupportedFeatureError:
         err = UnsupportedFeatureError(
             feature="screening",
             message="Screening requires GUI",
-            suggestion="Use South Krenak REST API",
+            suggestion="Use NTSL2PY REST API",
         )
-        assert "Use South Krenak REST API" in str(err)
+        assert "Use NTSL2PY REST API" in str(err)
 
     def test_error_with_position(self) -> None:
         """Error includes position info."""

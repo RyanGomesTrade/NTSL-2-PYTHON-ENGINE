@@ -113,7 +113,7 @@ def test_sem_sombra_maxima_e_minima_sao_o_corpo():
 
 def test_sombra_e_o_extremo_desde_o_fechamento_do_box_anterior():
     """Calibrado contra os topos/fundos reais de uma estrategia (16/11/2026): com
-    sombra o South Krenak reproduz 60-66% dos niveis exatos, sem sombra 12-16%.
+    sombra o NTSL2PY reproduz 60-66% dos niveis exatos, sem sombra 12-16%.
     Box de alta: a minima e a menor cotacao desde o fechamento do anterior
     (veio ANTES do fechamento); a maxima e o fechamento. Baixa: espelho."""
     df = _df((1000, 1015, 1000, 1015),   # [1005, 1015]

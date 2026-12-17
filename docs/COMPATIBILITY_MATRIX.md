@@ -3,7 +3,7 @@
 ## Overview
 
 This is the complete matrix of all NTSL features and their support level
-in the The South Krenak NTSL Engine vs. the official Nelogica Profit Pro.
+in the NTSL 2 PYTHON ENGINE vs. the official Nelogica Profit Pro.
 
 ## Support Levels
 

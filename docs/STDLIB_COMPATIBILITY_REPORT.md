@@ -27,9 +27,9 @@
 | volume | 22 |
 | **Total** | **398** |
 
-## Trading Functions (Mapped to South Krenak)
+## Trading Functions (Mapped to NTSL2PY)
 
-| NTSL Function | Category | Signature | South Krenak Mapping |
+| NTSL Function | Category | Signature | NTSL2PY Mapping |
 |---------------|----------|-----------|----------------|
 | BuyAtMarket | trading | (Float?) | Order market buy |
 | BuyLimit | trading | (Float, Float?) | Order limit buy |

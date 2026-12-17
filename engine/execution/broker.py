@@ -486,7 +486,7 @@ class Broker:
                 a spurious "Operacao Zerada" that a real Profit Pro
                 replay does not produce (confirmed against a real
                 63-trade WINV26 15min export: 7 such same-bar zero
-                trades in South Krenak vs 0 in the real report, and the real
+                trades in NTSL2PY vs 0 in the real report, and the real
                 report's own exits filled at the NEXT bar's open).
                 Leaving it resting makes it fill at the next candle's
                 open, which is the documented NTSL contract ("so
@@ -900,7 +900,7 @@ class Broker:
             # own -400pt EXIT stop routinely on a trending day - disproves
             # that acceptance for COVER orders specifically. Every real
             # trade in it stops out near the configured distance; none
-            # rides the trend the way South Krenak's stranded LIMIT reading did.
+            # rides the trend the way NTSL2PY's stranded LIMIT reading did.
             # Real Profit evidently treats a cover's stop==limit as a
             # stop-MARKET once triggered, not a true limit - filled here
             # exactly like _process_stop_order (worse of the stop price or

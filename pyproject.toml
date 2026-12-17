@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "the-south-krenak-ntsl-engine"
+name = "ntsl-2-python-engine"
 version = "0.1.0"
 description = "Compilador, runtime e simulador de estrategias NTSL (Profit) em Python"
 readme = "README.md"

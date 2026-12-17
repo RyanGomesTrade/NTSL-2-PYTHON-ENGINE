@@ -1,9 +1,9 @@
 # NTSL Migration Guide
 
-## The South Krenak NTSL Engine -> Official Profit Pro NTSL
+## NTSL 2 PYTHON ENGINE -> Official Profit Pro NTSL
 
 This guide helps you migrate NTSL strategies from the official Nelogica
-Profit Pro platform to the The South Krenak NTSL Engine compiler, and vice versa.
+Profit Pro platform to the NTSL 2 PYTHON ENGINE compiler, and vice versa.
 
 ## Compatibility Overview
 
@@ -180,7 +180,7 @@ Block Builder is a visual drag-and-drop strategy builder available in
 Profit Pro. It is a GUI-only feature that generates NTSL code.
 
 **Migration**: Write equivalent NTSL code manually. All Block Builder
-strategies have direct NTSL equivalents. The South Krenak compiler does not
+strategies have direct NTSL equivalents. The NTSL2PY compiler does not
 parse Block Builder files -- only the generated NTSL source.
 
 ### Screening Mode (Section 11.4)
@@ -203,7 +203,7 @@ Strategy Center is a Profit Pro GUI for managing strategies.
 **Official NTSL**: All variables are global. Even variables declared
 inside functions are accessible globally.
 
-**South Krenak NTSL**: Variables declared inside functions have function
+**NTSL2PY NTSL**: Variables declared inside functions have function
 scope. Global variables are accessible inside functions. This is a
 deliberate improvement for code quality.
 
@@ -215,7 +215,7 @@ them at the top level instead.
 **Official NTSL**: Series start each candle with value zero. The first
 tick of a candle has `[0]` zeroed.
 
-**South Krenak NTSL**: Series buffers maintain their values across candles.
+**NTSL2PY NTSL**: Series buffers maintain their values across candles.
 `[0]` refers to the current bar being processed, not necessarily the
 latest bar.
 
@@ -226,7 +226,7 @@ latest bar.
 **Official NTSL**: The same candle may be processed multiple times in
 real-time (when new trades arrive). Past candles can also be reprocessed.
 
-**South Krenak NTSL**: In backtest mode, each candle is processed once. In
+**NTSL2PY NTSL**: In backtest mode, each candle is processed once. In
 real-time mode, reprocessing follows the same rules as the manual.
 
 **Migration**: For backtest, this is the expected behavior. For
@@ -237,7 +237,7 @@ live trading, ensure real-time data feed is connected.
 **Official NTSL**: Float can be assigned to Integer (truncation).
 Other conversions require explicit functions.
 
-**South Krenak NTSL**: Same behavior. Additionally, Serie can be assigned
+**NTSL2PY NTSL**: Same behavior. Additionally, Serie can be assigned
 to Float/Integer (yields current bar value) and to Boolean.
 
 ### 5. Function Shadowing
@@ -245,7 +245,7 @@ to Float/Integer (yields current bar value) and to Boolean.
 **Official NTSL**: Variables can shadow built-in functions by name.
 This can cause runtime errors if the function is called.
 
-**South Krenak NTSL**: The semantic analyzer issues a WARNING when a variable
+**NTSL2PY NTSL**: The semantic analyzer issues a WARNING when a variable
 shadows a built-in function name (e.g., `var BuyToCover : Integer;`).
 
 **Migration**: Rename variables to avoid shadowing built-in functions.
