@@ -1,4 +1,4 @@
-# The South Krenak NTSL Engine
+# NTSL 2 PYTHON ENGINE
 
 Roda estratégias escritas em **NTSL** (a linguagem do Profit) em Python, fora do
 Profit. Ele compila o `.ntsl`, simula candle a candle e mostra as operações e as
